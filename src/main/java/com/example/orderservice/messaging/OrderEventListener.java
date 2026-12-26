@@ -1,0 +1,17 @@
+package com.example.orderservice.messaging;
+
+import com.example.orderservice.model.OrderEvent;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.kafka.annotation.KafkaListener;
+import org.springframework.stereotype.Component;
+
+@Component
+public class OrderEventListener {
+    private static final Logger logger = LoggerFactory.getLogger(OrderEventListener.class);
+
+    @KafkaListener(topics = "${order.topic.name}")
+    public void consume(OrderEvent order) {
+        logger.info("Consumed order event: orderId={}, status={}", order.orderId(), order.status());
+    }
+}
