@@ -1,0 +1,7 @@
+Once database is created and create user and password
+-----------------------------------------------------------
+CREATE USER orderservice WITH LOGIN PASSWORD 'orderservice';
+
+Granting the permission
+--------------------------
+GRANT USAGE, CREATE ON SCHEMA public TO orderservice;
