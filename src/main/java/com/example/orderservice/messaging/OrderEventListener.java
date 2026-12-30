@@ -11,20 +11,8 @@ import org.springframework.stereotype.Component;
 @Component
 public class OrderEventListener {
     private static final Logger logger = LoggerFactory.getLogger(OrderEventListener.class);
-    private final OrderRepository orderRepository;
-
-    public OrderEventListener(OrderRepository orderRepository) {
-        this.orderRepository = orderRepository;
-    }
-
-    @KafkaListener(topics = "${order.topic.name}")
+    @KafkaListener(topics = "${order.topic.name}",groupId = "${spring.kafka.consumer.group-id}")
     public void consume(OrderEvent order) {
-        orderRepository.save(new OrderEntity(
-                order.orderId(),
-                order.productName(),
-                order.quantity(),
-                order.status()
-        ));
         logger.info("Consumed order event: orderId={}, status={}", order.orderId(), order.status());
     }
 }

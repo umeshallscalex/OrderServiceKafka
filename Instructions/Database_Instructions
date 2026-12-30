@@ -5,3 +5,13 @@ CREATE USER orderservice WITH LOGIN PASSWORD 'orderservice';
 Granting the permission
 --------------------------
 GRANT USAGE, CREATE ON SCHEMA public TO orderservice;
+
+Docker run with local test with DB connection
+-------------------------------------------
+docker rm -f orderservice
+docker run -d --name orderservice -p 8086:8086 `
+  -e SPRING_DATASOURCE_URL="jdbc:postgresql://host.docker.internal:5432/orderservice" `
+  -e SPRING_DATASOURCE_USERNAME="orderservice" `
+  -e SPRING_DATASOURCE_PASSWORD="orderservice" `
+  -e SPRING_KAFKA_BOOTSTRAP_SERVERS="host.docker.internal:9092" `
+  orderservice
